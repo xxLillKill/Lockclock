@@ -1,6 +1,7 @@
 package com.lockclock;
 
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
@@ -19,8 +20,8 @@ import java.util.List;
 public class MainActivity extends Activity {
     // Секретный код: 2 тапа, пауза, 2 тапа, пауза, 8 тапов
     private static final List<Integer> CODE = Arrays.asList(2, 2, 8);
-    private static final long IN_GROUP_MS = 350;
-    private static final long GROUP_GAP_MS = 1500;
+    private static final long IN_GROUP_MS = 700;
+    private static final long GROUP_GAP_MS = 2500;
 
     private final Handler handler = new Handler();
     private final List<Integer> groups = new ArrayList<>();
@@ -34,6 +35,8 @@ public class MainActivity extends Activity {
             groups.clear();
             count = 0;
             if (ok) {
+                getSharedPreferences("lock", Context.MODE_PRIVATE)
+                        .edit().putBoolean("active", false).commit();
                 try { stopLockTask(); } catch (Exception ignored) {}
                 finish();
             }
@@ -42,6 +45,9 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        getSharedPreferences("lock", Context.MODE_PRIVATE)
+                .edit().putBoolean("active", true).commit();
+
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
                 | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
