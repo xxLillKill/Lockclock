@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application android:label="LockClock" android:allowBackup="false">
-        <activity android:name=".MainActivity"
+        <activity android:name="com.lockclock.MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="nosensor"
@@ -12,4 +11,4 @@
             </intent-filter>
         </activity>
     </application>
-</manifest>м
+</manifest>
